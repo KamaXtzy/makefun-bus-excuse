@@ -3,9 +3,10 @@
 import os
 
 EXCUSE = (
-    "Sorry, I did see you waving, but I was checking my freshly washed "
-    "reflection in the pharmacy window and honestly thought you were "
-    "applauding, so I took a little victory lap right past your stop."
+    "Sorry — the tram gets a bell, a platform and a queue, while I get "
+    "waved at like a taxi and blamed for a timetable laminated in 2019, so I "
+    "rolled right past your stop to feel, just once, like public transport "
+    "with boundaries."
 )
 
 
