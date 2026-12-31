@@ -1,45 +1,42 @@
-"""A bus files its one-sentence resignation from stopping."""
+"""The Twelfth Bell: a bus explains why it kept rolling."""
 
 from pathlib import Path
 
-# The apology is assembled from three beats: envy, grievance, defiance.
+# Three beats, one breath: the toddler, the wave, the escape.
 BEATS = (
-    "Sorry — the tram gets a bell, a platform and a queue,",
-    "while I get waved at like a taxi and blamed for a timetable laminated in 2019,",
-    "so I rolled right past your stop to feel, just once, like public transport with boundaries.",
+    "Sorry — a toddler in one sock had just rung my bell eleven times,",
+    "so when you waved I mistook your arm for an encore",
+    "and rolled right past your stop before anyone demanded a twelfth.",
 )
 
 MAX_CHARS = 280
-EXPECTED_CHARS = 224
 OUTPUT_PATH = Path("/output/entry.txt")
 
 
 def compose() -> str:
-    """Stitch the three beats into the bus's single statement."""
+    """Join the beats into the bus's single sentence."""
     return " ".join(BEATS)
 
 
 def check(sentence: str) -> None:
-    """Enforce the entry rules before anything reaches disk."""
-    if len(sentence) != EXPECTED_CHARS:
-        raise ValueError(f"expected {EXPECTED_CHARS} chars, got {len(sentence)}")
-    if len(sentence) > MAX_CHARS:
-        raise ValueError("sentence exceeds the character cap")
+    """Hold the line to the gate: one sentence, capped, one line."""
+    if not 1 <= len(sentence) <= MAX_CHARS:
+        raise ValueError(f"sentence is {len(sentence)} chars, cap is {MAX_CHARS}")
     if sentence.count(".") != 1 or not sentence.endswith("."):
-        raise ValueError("sentence must contain exactly one full stop, at the end")
+        raise ValueError("exactly one full stop, at the very end")
     if "\n" in sentence:
-        raise ValueError("sentence must stay on one line")
+        raise ValueError("one line only")
     if "  " in sentence or sentence != sentence.strip():
-        raise ValueError("sentence must have clean single spacing")
-    if not sentence.startswith("Sorry —"):
-        raise ValueError("the bus must open with its apology")
+        raise ValueError("clean single spacing only")
+    if "waved" not in sentence or "past your stop" not in sentence:
+        raise ValueError("the bus must own the wave it ignored")
 
 
 def main() -> None:
     sentence = compose()
     check(sentence)
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    # Write raw UTF-8 bytes (no trailing newline) so reruns are byte-identical.
+    # Raw UTF-8, no trailing newline: reruns are byte-identical.
     OUTPUT_PATH.write_bytes(sentence.encode("utf-8"))
 
 
